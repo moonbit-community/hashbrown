@@ -29,15 +29,17 @@ pub fn run_all_examples() -> Unit
 // Errors
 
 // Types and methods
-type Control derive(@debug.Debug)
+#derive(@debug.Debug)
+type Control
 pub fn Control::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
 pub struct HashMap[K, V] {
   mut buckets : Array[(K, V)?]
   mut ctrl : Array[Control]
   mut len : Int32
   mut capacity : Int32
-} derive(@debug.Debug)
+}
 pub fn[K, V] HashMap::capacity(Self[K, V]) -> Int32
 pub fn[K, V] HashMap::clear(Self[K, V]) -> Unit
 pub fn[K : Hash + Eq, V] HashMap::contains_key(Self[K, V], K) -> Bool

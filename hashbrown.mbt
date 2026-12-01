@@ -7,21 +7,23 @@ let load_factor = 0.875
 // Control byte values for SwissTable
 
 ///|
+#derive(Debug)
 enum Control {
   Empty
   Deleted
   Full(UInt32)
-} derive(Debug)
+}
 
 // Core hash map structure using SwissTable algorithm
 
 ///|
+#derive(Debug)
 pub struct HashMap[K, V] {
   mut buckets : Array[(K, V)?]
   mut ctrl : Array[Control]
   mut len : Int32
   mut capacity : Int32
-} derive(Debug)
+}
 
 // Hash set built on top of HashMap
 
